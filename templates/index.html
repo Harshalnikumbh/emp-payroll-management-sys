@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>PayRoll Pro — Employee Payroll Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <span class="logo-icon">₹</span>
+    <span class="logo-text">PayRoll<strong>Pro</strong></span>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active" data-page="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Dashboard
+    </a>
+    <a href="#" class="nav-item" data-page="employees">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/></svg>
+      Employees
+    </a>
+    <a href="#" class="nav-item" data-page="process-pay">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      Process Pay
+    </a>
+    <a href="#" class="nav-item" data-page="history">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Pay History
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-company">Acme Corp Ltd.</div>
+    <div class="sidebar-year">FY 2025–26</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main-content" id="mainContent">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" onclick="toggleSidebar()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <span class="page-title" id="pageTitle">Dashboard</span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-date" id="topbarDate"></span>
+      <div class="topbar-avatar">HR</div>
+    </div>
+  </header>
+
+  <!-- ═══════════════ DASHBOARD ═══════════════ -->
+  <section class="page active" id="page-dashboard">
+    <div class="section-header">
+      <h1>Good Morning <span class="accent">Team 👋</span></h1>
+      <p>Here's a snapshot of your payroll operations</p>
+    </div>
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card">
+        <div class="stat-icon blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value" id="stat-employees">–</div>
+          <div class="stat-label">Total Employees</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value" id="stat-total-paid">–</div>
+          <div class="stat-label">Total Disbursed</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon orange">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value" id="stat-this-month">–</div>
+          <div class="stat-label">This Month</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon purple">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value" id="stat-slips">–</div>
+          <div class="stat-label">Salary Slips</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="card">
+        <div class="card-head"><h3>Recent Payroll</h3></div>
+        <div class="table-wrap">
+          <table class="data-table" id="dashRecentTable">
+            <thead><tr><th>Employee</th><th>Month</th><th>Net Pay</th><th>Status</th></tr></thead>
+            <tbody id="dashRecentBody"><tr><td colspan="4" class="loading-row">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Quick Process Pay</h3></div>
+        <p style="color:var(--muted);font-size:.85rem;margin:0 0 1rem">Select an employee and pay instantly.</p>
+        <div class="form-group">
+          <label>Employee</label>
+          <select id="quickEmpSelect" onchange="quickFillSalary()">
+            <option value="">-- Select Employee --</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Month</label>
+            <select id="quickMonth">
+              <option value="1">January</option><option value="2">February</option>
+              <option value="3">March</option><option value="4">April</option>
+              <option value="5">May</option><option value="6">June</option>
+              <option value="7">July</option><option value="8">August</option>
+              <option value="9">September</option><option value="10">October</option>
+              <option value="11">November</option><option value="12">December</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Year</label>
+            <input type="number" id="quickYear" value="2025" min="2020" max="2030"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Pay Date</label>
+          <input type="date" id="quickPayDate"/>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="goToProcessPay()">Open Full Pay Form →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ EMPLOYEES ═══════════════ -->
+  <section class="page" id="page-employees">
+    <div class="section-header">
+      <h1>Employees <span class="accent">Directory</span></h1>
+      <p>View all staff, roles, and base salaries</p>
+    </div>
+    <div class="emp-grid" id="employeeGrid">
+      <div class="loading-state">Loading employees…</div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PROCESS PAY ═══════════════ -->
+  <section class="page" id="page-process-pay">
+    <div class="section-header">
+      <h1>Process <span class="accent">Payroll</span></h1>
+      <p>Calculate and disburse salary for an employee</p>
+    </div>
+    <div class="process-grid">
+      <!-- Form -->
+      <div class="card pay-form-card">
+        <div class="card-head"><h3>Payroll Entry</h3></div>
+        <form id="payrollForm" onsubmit="submitPayroll(event)">
+          <div class="form-group">
+            <label>Select Employee <span class="req">*</span></label>
+            <select id="formEmpSelect" required onchange="onEmpChange()">
+              <option value="">-- Choose Employee --</option>
+            </select>
+          </div>
+
+          <div class="selected-emp-card" id="selectedEmpInfo" style="display:none"></div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Pay Month <span class="req">*</span></label>
+              <select id="formMonth" required>
+                <option value="1">January</option><option value="2">February</option>
+                <option value="3">March</option><option value="4">April</option>
+                <option value="5">May</option><option value="6">June</option>
+                <option value="7">July</option><option value="8">August</option>
+                <option value="9">September</option><option value="10">October</option>
+                <option value="11">November</option><option value="12">December</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Year <span class="req">*</span></label>
+              <input type="number" id="formYear" value="2025" min="2020" max="2030" required/>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Pay Date <span class="req">*</span></label>
+            <input type="date" id="formPayDate" required/>
+          </div>
+
+          <div class="divider-label">Earnings</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Basic Salary (₹)</label>
+              <input type="number" id="formBasic" min="0" step="0.01" placeholder="0.00" oninput="calcTotal()"/>
+            </div>
+            <div class="form-group">
+              <label>HRA (₹)</label>
+              <input type="number" id="formHRA" min="0" step="0.01" placeholder="0.00" oninput="calcTotal()"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Transport (₹)</label>
+              <input type="number" id="formTransport" min="0" step="0.01" placeholder="0.00" oninput="calcTotal()"/>
+            </div>
+            <div class="form-group">
+              <label>Bonus (₹)</label>
+              <input type="number" id="formBonus" min="0" step="0.01" placeholder="0.00" oninput="calcTotal()"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Other Allowances (₹)</label>
+            <input type="number" id="formOtherAllow" min="0" step="0.01" placeholder="0.00" oninput="calcTotal()"/>
+          </div>
+
+          <div class="divider-label">Deductions</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Income Tax (₹)</label>
+              <input type="number" id="formTax" min="0" step="0.01" placeholder="0.00" oninput="calcTotal()"/>
+            </div>
+            <div class="form-group">
+              <label>PF (₹)</label>
+              <input type="number" id="formPF" min="0" step="0.01" placeholder="0.00" oninput="calcTotal()"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Other Deductions (₹)</label>
+            <input type="number" id="formOtherDed" min="0" step="0.01" placeholder="0.00" oninput="calcTotal()"/>
+          </div>
+
+          <div class="form-group">
+            <label>Remarks</label>
+            <textarea id="formRemarks" rows="2" placeholder="Optional notes…"></textarea>
+          </div>
+
+          <div id="formMsg" class="form-msg"></div>
+          <button type="submit" class="btn btn-primary btn-full">Process & Generate Slip</button>
+        </form>
+      </div>
+
+      <!-- Live Calculator -->
+      <div class="calc-panel">
+        <div class="card calc-card">
+          <div class="card-head"><h3>Live Calculator</h3></div>
+          <div class="calc-row earnings">
+            <div class="calc-item"><span>Basic Salary</span><span id="c-basic">₹ 0</span></div>
+            <div class="calc-item"><span>HRA</span><span id="c-hra">₹ 0</span></div>
+            <div class="calc-item"><span>Transport</span><span id="c-transport">₹ 0</span></div>
+            <div class="calc-item"><span>Bonus</span><span id="c-bonus">₹ 0</span></div>
+            <div class="calc-item"><span>Other Allowances</span><span id="c-other-allow">₹ 0</span></div>
+          </div>
+          <div class="calc-gross">
+            <span>Gross Salary</span>
+            <span id="c-gross">₹ 0</span>
+          </div>
+          <div class="calc-row deductions">
+            <div class="calc-item"><span>Income Tax</span><span id="c-tax">- ₹ 0</span></div>
+            <div class="calc-item"><span>PF</span><span id="c-pf">- ₹ 0</span></div>
+            <div class="calc-item"><span>Other Deductions</span><span id="c-other-ded">- ₹ 0</span></div>
+          </div>
+          <div class="calc-net">
+            <span>Net Pay</span>
+            <span id="c-net">₹ 0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ HISTORY ═══════════════ -->
+  <section class="page" id="page-history">
+    <div class="section-header">
+      <h1>Pay <span class="accent">History</span></h1>
+      <p>All processed payroll records</p>
+    </div>
+    <div class="filter-bar">
+      <select id="historyEmpFilter" onchange="loadHistory()">
+        <option value="">All Employees</option>
+      </select>
+      <select id="historyMonthFilter" onchange="loadHistory()">
+        <option value="">All Months</option>
+        <option value="1">Jan</option><option value="2">Feb</option><option value="3">Mar</option>
+        <option value="4">Apr</option><option value="5">May</option><option value="6">Jun</option>
+        <option value="7">Jul</option><option value="8">Aug</option><option value="9">Sep</option>
+        <option value="10">Oct</option><option value="11">Nov</option><option value="12">Dec</option>
+      </select>
+      <select id="historyYearFilter" onchange="loadHistory()">
+        <option value="">All Years</option>
+        <option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option>
+      </select>
+    </div>
+    <div class="card">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Employee</th><th>Dept.</th><th>Period</th>
+              <th>Pay Date</th><th>Gross</th><th>Net Pay</th><th>Status</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"><tr><td colspan="8" class="loading-row">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══════════════ SALARY SLIP MODAL ═══════════════ -->
+<div class="modal-overlay" id="slipModal">
+  <div class="modal-box slip-modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="slipContent"></div>
+    <div class="slip-actions">
+      <button class="btn btn-outline" onclick="printSlip()">🖨 Print</button>
+      <button class="btn btn-primary" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/main.js"></script>
+</body>
+</html>
